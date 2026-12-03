@@ -55,23 +55,27 @@ async function clearSpots(){if(!confirm('¿Liberar todos los puestos? El ranking
 async function finishAndRestartTournament(){
  const snap=await participantsRef.once('value'),data=snap.val()||{};
  const ranking=Object.keys(data).map(key=>({key,...data[key]})).sort((a,b)=>Number(b.totalPoints||0)-Number(a.totalPoints||0)||String(a.name||'').localeCompare(String(b.name||''),'es'));
- const summary=ranking.length?ranking.slice(0,10).map((p,i)=>(i+1)+'. '+(p.name||p.key)+' — '+Number(p.totalPoints||0)+' pts').join('\n'):'No hay jugadores cargados.';
- const message='ATENCIÓN: esta acción BORRARÁ TODO el torneo actual: nombres, jugadores, puntos, ranking acumulado, clasificación anterior, puestos ocupados y pozo acumulado. Todo quedará en CERO para comenzar un torneo nuevo. Esta acción no se puede deshacer.\n\n'+summary+'\n\n¿Confirmás BORRAR TODO y reiniciar?';
+ const summary=ranking.length?ranking.slice(0,10).map((p,i)=>(i+1)+'. '+(p.name||p.key)+' — '+Number(p.totalPoints||0)+' pts').join('\\n'):'No hay jugadores cargados.';
+ const message='ATENCIÓN: se eliminarán los puestos ocupados, el ranking acumulado, los puntos, la clasificación y el pozo. Se conservarán las cuentas, el monto del torneo y los datos de transferencia. No se puede deshacer.\\n\\n'+summary+'\\n\\n¿Confirmás finalizar y reiniciar?';
  if(!confirm(message))return;
+ const btn=document.querySelector('button[onclick="finishAndRestartTournament()"]');
+ if(btn){btn.disabled=true;btn.textContent='REINICIANDO...'}
  try{
-  const updates={};
-  updates['players']=null;
-  updates['participants']=null;
-  updates['qualification']=null;
-  updates['settings/tournament/accumulatedPot']=0;
-  updates['settings/tournament/status']='open';
-  updates['settings/tournament/lastTournamentFinishedAt']=firebase.database.ServerValue.TIMESTAMP;
-  await db.ref().update(updates);
-  $('poolAmount').value='0';$('poolDisplay').textContent='0 Gs.';$('poolMsg').textContent='Pozo acumulado reiniciado en 0.';
-  $('finishMsg').textContent='Torneo finalizado. Todo quedó en cero: nombres, puntos, ranking, clasificación, puestos y pozo.';
+  const seatSnap=await playersRef.once('value'),seatData=seatSnap.val()||{};
+  for(const key of Object.keys(seatData)){await playersRef.child(key).remove()}
+  await participantsRef.remove();
+  await qualificationRef.remove();
+  await settingsRef.child('accumulatedPot').set(0);
+  await settingsRef.child('status').set('open');
+  await settingsRef.child('lastTournamentFinishedAt').set(firebase.database.ServerValue.TIMESTAMP);
+  $('poolAmount').value='0';$('poolDisplay').textContent='0 Gs.';$('poolMsg').textContent='Pozo reiniciado en 0.';
+  $('finishMsg').textContent='Torneo finalizado y reiniciado correctamente.';
   await loadSettings();await renderRanking();await renderSpots();
-  alert('Listo. Todo quedó en cero para comenzar el nuevo torneo.');
- }catch(e){$('finishMsg').textContent='No se pudo reiniciar todo: '+(e.message||e);alert('Error al borrar los datos: '+(e.message||e));}
+  alert('Torneo finalizado y reiniciado. Ya puedes comenzar uno nuevo.');
+ }catch(e){
+  $('finishMsg').textContent='No se completó el reinicio: '+(e.code||e.message||e);
+  alert('Error al reiniciar ('+(e.code||'error')+'): '+(e.message||e));
+ }finally{if(btn){btn.disabled=false;btn.textContent='🏁 FINALIZAR Y REINICIAR TORNEO'}}
 }
 async function addExtraSpot(){const snap=await playersRef.once('value'),d=snap.val()||{};let n=19;while(d[String(n)])n++;await assignSpot(n)}
 function syncEventPoints(){
