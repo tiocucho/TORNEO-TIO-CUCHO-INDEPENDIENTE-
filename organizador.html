@@ -89,7 +89,7 @@ function syncEventPoints(){
 async function addEventPoints(){
  const key=$('eventPlayer').value,type=$('eventType').value;
  if(!key){alert('Selecciona un jugador del ranking.');return}
- const fixed={special:1,champGroup:1,champSolo:2};
+ const fixed={special:1,firstOut:0.5,champGroup:1,champSolo:2};
  const raw=$('eventPoints').value;
  const points=type==='manual'?Number(raw):fixed[type];
  if(!Number.isFinite(points)||points<0){alert('Introduce un puntaje válido.');return}
