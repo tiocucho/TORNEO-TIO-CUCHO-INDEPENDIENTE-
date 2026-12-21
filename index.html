@@ -11,7 +11,7 @@
 </head>
 <body><main>
 <header><h1>🏆 TORNEO INTER TÍO CUCHO<br>18 PUESTOS</h1><p class="sub">Elegí tu banca. Los puestos ocupados se actualizan en tiempo real y el ranking acumulado aparece debajo.</p></header><section class="card" id="playerLogin"><h2>🔐 Acceso de jugadores</h2><p class="small">Ingresá con el correo y la contraseña que te habilitó el organizador para elegir tu puesto.</p><label for="playerEmail">CORREO ELECTRÓNICO</label><input id="playerEmail" type="email" autocomplete="username" placeholder="Tu correo"><label for="playerPassword">CONTRASEÑA</label><input id="playerPassword" type="password" autocomplete="current-password" placeholder="Tu contraseña"><button class="primary" id="playerLoginBtn">INGRESAR</button><p id="playerLoginMsg" class="error"></p></section><div id="playerApp" hidden>
-<section class="card"><h2>💰 POZO ACUMULADO</h2><div class="price"><strong id="publicPot">0 Gs.</strong></div></section>
+<section class="card"><h2>💰 POZO REAL ACUMULADO</h2><p class="small">El premio del torneo será el total efectivamente reunido en esta colecta. El monto puede variar; no hay una cifra fija prometida.</p><div class="price"><strong id="publicPot">0 Gs.</strong></div><p class="small">En la banca de 110.000 Gs.: 10.000 Gs. se destinan al pozo y 100.000 Gs. se cargan en fichas al jugador.</p></section>
 <section class="card">
 <div class="price"><small>PRECIO POR PUESTO</small><strong id="publicPrice">110.000 Gs.</strong></div>
 <h2>🎴 Elegí tu puesto</h2>
@@ -26,7 +26,7 @@
 <div class="summary"><span>Puestos: <b id="selectedCount">0</b></span><span>Puntos: <b id="points">0</b></span><span>Total: <strong id="total">0 Gs.</strong></span></div>
 <button class="primary" id="reserve" disabled>APARTAR PUESTOS</button><p class="note" id="pointsNote">Cada banca suma 1 punto; si la comparten dos personas, cada una suma 0,5 puntos.</p><div id="error" class="error"></div><div id="success" class="success"></div>
 </section>
-<section class="card"><h2>🏆 RANKING ACUMULADO</h2><p class="sub">Puntajes actualizados en vivo. Los primeros 25 clasifican al torneo quincenal de 15.000.000 Gs.</p><div id="rankingStatus" class="small">Cargando ranking...</div><div id="publicRanking"></div></section>
+<section class="card"><h2>🏆 RANKING ACUMULADO</h2><p class="sub">Puntajes actualizados en vivo. Los primeros 25 clasifican al torneo cuyo premio será el total realmente acumulado en el pozo. No hay un monto fijo ni un premio garantizado.</p><div id="rankingStatus" class="small">Cargando ranking...</div><div id="publicRanking"></div></section>
 <section class="card"><h2>💳 Datos para transferencia</h2><p class="small">Verificá el alias que muestra el organizador antes de transferir.</p><p><b>Alias:</b> <span id="paymentAlias">0971367727</span></p><p><b>Titular:</b> <span id="paymentName">José Alfredo Alfonso</span></p><p><b>Banco:</b> <span id="paymentBank">Familiar</span></p></section>
 <footer>TORNEO INTER TÍO CUCHO · 18 puestos</footer></div>
 </main>
